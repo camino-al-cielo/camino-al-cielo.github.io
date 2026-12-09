@@ -1,0 +1,398 @@
+{
+  "site": {
+    "brandName": "Herrera's Designs",
+    "brandSub": "Boutique Devocional · Colombia",
+    "whatsapp": "573166275130",
+    "whatsappDisplay": "+57 316 627 5130",
+    "announcementBrand": "Herrera's Designs · Boutique Devocional",
+    "announcementShipping": "Envíos asegurados a toda Colombia",
+    "announcementPayments": "Pagos: Nequi · Daviplata · Bancolombia",
+    "heroEyebrow": "Colección de Estudio · Herrera's Designs",
+    "heroTitleStart": "Arte devocional hecho a mano con",
+    "heroTitleAccent": "elegancia",
+    "heroLead": "Playeras religiosas confeccionadas en algodón suave con perlas y cristales aplicados a mano (tallas S, M y L · $90.000 COP) y rosarios artesanales tejidos cuenta por cuenta (desde $40.000 COP). Piezas originales listas para envío a toda Colombia.",
+    "heroCtaPrimary": "Explorar Playeras ($90.000)",
+    "heroCtaSecondary": "Ver Combos Ahorro",
+    "heroCaptionTitle": "Colección Original de Estudio",
+    "heroCaptionSub": "Virgen de Fátima · Virgen María · Rosario Pastel",
+    "heroCaptionPrice": "$90.000 COP",
+    "shirtsEyebrow": "Sección 01 · Confección & Detalles a Mano",
+    "shirtsTitle": "Playeras Religiosas Artesanales",
+    "shirtsSubtitle": "Precio único de $90.000 COP c/u en tallas S, M y L. Cambia entre las vistas de estudio para apreciar los detalles de perlas, cristales y caligrafía de cada diseño.",
+    "atelierEyebrow": "El Arte en Movimiento · Estudio Herrera's",
+    "atelierTitleStart": "Cada perla y destello,",
+    "atelierTitleAccent": "hecho para perdurar",
+    "atelierLead": "Más allá de una foto, observa de cerca cómo la luz natural revela el trabajo manual de nuestras prendas: perlas aplicadas una por una alrededor del cuello y cristales que iluminan las rosas y coronas.",
+    "rosariesEyebrow": "Sección 02 · Orfebrería & Tejido Artesanal",
+    "rosariesTitle": "Rosarios y Denarios Hechos a Mano",
+    "rosariesSubtitle": "Precios desde $40.000 COP hasta $100.000 COP según longitud exacta, tipo de cuentas (perlas, madera natural, cristal tallado o turquesa) y presentación en set dúo.",
+    "combosEyebrow": "Sección 03 · Sets Armados con Descuento",
+    "combosTitle": "Combos Especiales Herrera's Designs",
+    "combosSubtitle": "Lleva tu playera favorita (talla S, M o L) combinada con su rosario artesanal a juego y obtén ahorro directo de hasta $30.000 COP.",
+    "galeriaEyebrow": "Galería de Estudio · Fotografías Reales",
+    "galeriaTitle": "Nuestra Colección en Detalle",
+    "galeriaSubtitle": "Todas nuestras fotografías son reales de estudio. Haz clic en cualquier imagen para abrir el visor completo y explorar cada ángulo y combinación.",
+    "footerTagline": "Moda devocional artesanal y rosarios hechos a mano · Precios en Pesos Colombianos (COP)."
+  },
+  "shirts": [
+    {
+      "id": "playera-fatima",
+      "name": "Playera Virgen de Fátima",
+      "badge": "Marfil · Perlas en Cuello",
+      "subtitle": "Marfil con perlas aplicadas a mano",
+      "price": 90000,
+      "variantLabel": "Talla disponible",
+      "variants": ["S", "M", "L"],
+      "defaultVariant": "M",
+      "description": "Diseño original de la Virgen de Fátima sobre algodón marfil suave con delicadas perlas cosidas a mano alrededor del cuello y destellos sobre las rosas.",
+      "highlights": [
+        "Algodón peinado suave en tono marfil natural",
+        "Perlas nacaradas aplicadas una por una en cuello y corona",
+        "Ilustración devocional con destellos y caligrafía artesanal",
+        "Disponible en tallas S, M y L · Envío a toda Colombia"
+      ],
+      "images": [
+        "assets/images/image-Doblada-Rosario-VFatima-WEB.jpg",
+        "assets/images/image-Abierta-Rosario-VFatima-WEB.jpg",
+        "assets/images/image-Combo-Rosario-VFatima-VMariaCerca-WEB.jpg"
+      ],
+      "videos": [
+        {
+          "src": "assets/videos/detalles-perlas.mp4",
+          "poster": "assets/videos/detalles-perlas-poster.jpg",
+          "label": "Video perlas cuello"
+        },
+        {
+          "src": "assets/videos/detalles-brillo.mp4",
+          "poster": "assets/videos/detalles-brillo-poster.jpg",
+          "label": "Video brillo macro"
+        }
+      ]
+    },
+    {
+      "id": "playera-sfamilia",
+      "name": "Playera Sagrada Familia",
+      "badge": "Blanca · Destellos de Cristal",
+      "subtitle": "Blanca clásica con pedrería sutil",
+      "price": 90000,
+      "variantLabel": "Talla disponible",
+      "variants": ["S", "M", "L"],
+      "defaultVariant": "M",
+      "description": "Playera blanca clásica de corte cómodo con ilustración artística de la Sagrada Familia en el pecho, iluminada con cristales y destellos aplicados a mano.",
+      "highlights": [
+        "Tela blanca de algodón suave y fresco",
+        "Cristales aplicados a mano alrededor del halo y la caligrafía",
+        "Estampado de alta definición estilo acuarela devocional",
+        "Disponible en tallas S, M y L · Lista para regalar"
+      ],
+      "images": [
+        "assets/images/image-Doblada-SFamilia-WEB.jpg",
+        "assets/images/image-Doblada-SFamilia-Detalle-WEB.jpg",
+        "assets/images/image-Doblada-SFamiliaLejos-WEB.jpg"
+      ],
+      "videos": []
+    },
+    {
+      "id": "playera-vmaria-ovalo",
+      "name": "Playera Virgen María Floral",
+      "badge": "Blanca · Óvalo Floral",
+      "subtitle": "Blanca con óvalo de rosas y cristales",
+      "price": 90000,
+      "variantLabel": "Talla disponible",
+      "variants": ["S", "M", "L"],
+      "defaultVariant": "M",
+      "description": "Playera blanca de silueta elegante con óvalo floral de rosas blancas, la oración \"Dios te Salve Reina y Madre de Misericordia\" y destellos en tono turquesa.",
+      "highlights": [
+        "Algodón blanco clásico con excelente caída",
+        "Óvalo floral ilustrado con cristales turquesa y perlas",
+        "Caligrafía fina \"Dios te Salve Reina y Madre de Misericordia\"",
+        "Disponible en tallas S, M y L"
+      ],
+      "images": [
+        "assets/images/image-Doblada-VMariaAng1-WEB.jpg",
+        "assets/images/Combo_Virgen_Maria_Madera_2-WEB.jpg",
+        "assets/images/image-Doblada-RosarioElasticoAzul-VMaria-WEB.jpg"
+      ],
+      "videos": []
+    },
+    {
+      "id": "playera-vmaria-marfil",
+      "name": "Playera Virgen María Marfil",
+      "badge": "Marfil · Corona 12 Estrellas",
+      "subtitle": "Marfil orgánica con corona de pedrería",
+      "price": 90000,
+      "variantLabel": "Talla disponible",
+      "variants": ["S", "M", "L"],
+      "defaultVariant": "M",
+      "description": "Edición en algodón tono marfil con la Virgen María en manto azul, rosas blancas y corona de doce estrellas en pedrería dorada aplicada a mano.",
+      "highlights": [
+        "Tono marfil cálido de estilo boutique",
+        "Corona de 12 estrellas con pedrería dorada y detalles celestes",
+        "Corte favorecedor y cuello acanalado premium",
+        "Disponible en tallas S, M y L"
+      ],
+      "images": [
+        "assets/images/image-Doblada-VMaria-WEB.jpg",
+        "assets/images/image-VMaria-Detalle-WEB.jpg",
+        "assets/images/image-Abierto-RosarioElasticoCafe-VMaria-WEB.jpg"
+      ],
+      "videos": []
+    }
+  ],
+  "rosaries": [
+    {
+      "id": "rosario-perlas-corazones",
+      "name": "Rosario Perlas & Corazones Rojos",
+      "category": "largo",
+      "badge": "58 cm · Rosario Largo",
+      "subtitle": "58 cm · Perlas blancas, corazones rojos y cruz dorada",
+      "price": 95000,
+      "description": "Rosario largo artesanal elaborado con perlas blancas nacaradas, cuentas en forma de corazón rojo rubí, centro devocional y crucifijo en baño dorado.",
+      "highlights": [
+        "Longitud aproximada: 58 cm",
+        "Perlas blancas suaves combinadas con corazones rojos",
+        "Medalla central y cruz en tono dorado clásico"
+      ],
+      "images": [
+        "assets/images/image-RosarioLibro-WEB.jpg",
+        "assets/images/image-Doblada-Rosario-VFatima-WEB.jpg",
+        "assets/images/image-Abierta-Rosario-VFatima-WEB.jpg"
+      ]
+    },
+    {
+      "id": "rosario-turquesa-oro",
+      "name": "Rosario Largo Turquesa & Oro",
+      "category": "largo",
+      "badge": "58 cm · Rosario Largo",
+      "subtitle": "58 cm · Cuentas turquesa luminoso, medalla y cruz",
+      "price": 95000,
+      "description": "Rosario largo tejido cuenta por cuenta en tono turquesa cristalino con separadores dorados, medalla devocional plateada y crucifijo labrado.",
+      "highlights": [
+        "Longitud aproximada: 58 cm",
+        "Cuentas turquesa facetadas de gran luminosidad",
+        "Medalla devocional y crucifijo metálico detallado"
+      ],
+      "images": [
+        "assets/images/image-Dobladas-RosarioTurqueda-VMaria-SFamilia-WEB.jpg",
+        "assets/images/image-Dobladas-RosarioTurqueda-VMaria-SFamiliaAng1-WEB.jpg",
+        "assets/images/image-Dobladas-RosarioTurqueda-VMaria-SFamiliaAng2-WEB.jpg"
+      ]
+    },
+    {
+      "id": "rosario-pastel-medalla",
+      "name": "Rosario Pastel Multicolor & Plata",
+      "category": "largo",
+      "badge": "58 cm · Rosario Largo",
+      "subtitle": "58 cm · Madera crema, acentos pastel y Medalla Milagrosa",
+      "price": 95000,
+      "description": "Rosario largo de 58 cm en cuentas tono madera crema natural con delicados acentos pastel (menta, rosa, lila y turquesa), Medalla Milagrosa y cruz de San Benito.",
+      "highlights": [
+        "Longitud aproximada: 58 cm",
+        "Cuentas naturales combinadas con tonos pastel suaves",
+        "Centro Medalla Milagrosa y cruz plateada de San Benito"
+      ],
+      "images": [
+        "assets/images/image-Combo-Rosario-VFatima-VMariaCerca-WEB.jpg",
+        "assets/images/image-Combo-Rosario-VFatima-VMaria-Ang1-WEB.jpg",
+        "assets/images/image-Combo-Rosario-VFatima-VMaria-Ang2-WEB.jpg"
+      ]
+    },
+    {
+      "id": "rosario-rubi-rosas",
+      "name": "Rosario Cristal Rubí & Rosas",
+      "category": "largo",
+      "badge": "55 cm · Cristal & San Benito",
+      "subtitle": "55 cm · Cristal rojo rubí, rosas rosadas y San Benito",
+      "price": 90000,
+      "description": "Rosario de 55 cm en cristal facetado rojo rubí profundo con cuentas talladas en forma de rosa, medallas de San Benito y crucifijo plateado.",
+      "highlights": [
+        "Longitud aproximada: 55 cm",
+        "Cristal facetado rojo intenso con cuentas de rosa",
+        "Medalla protectora de San Benito y crucifijo plateado"
+      ],
+      "images": [
+        "assets/images/image-Manor-Rosario-Rosas-WEB.jpg"
+      ]
+    },
+    {
+      "id": "rosario-estrellas-rosa",
+      "name": "Rosario Rosa Pastel & Estrellas",
+      "category": "mediano",
+      "badge": "52 cm · Rosario Mediano",
+      "subtitle": "52 cm · Cuentas rosa palo con estrellitas pastel",
+      "price": 85000,
+      "description": "Delicado rosario artesanal de 52 cm en cuentas tono rosa pastel nacarado, detalles de estrellas multicolor suaves, medalla ovalada y crucifijo plateado.",
+      "highlights": [
+        "Longitud aproximada: 52 cm",
+        "Diseño ligero y femenino en rosa pastel con estrellas",
+        "Ideal para primera comunión o regalo especial"
+      ],
+      "images": [
+        "assets/images/image-Mano-Rosario-Estrellas-WEB.jpg"
+      ]
+    },
+    {
+      "id": "rosario-elastico-azul",
+      "name": "Rosario Elástico Azul Rey",
+      "category": "mediano",
+      "badge": "Mediano · Elástico Artesanal",
+      "subtitle": "Cuentas azul rey vibrante con cruz metálica labrada",
+      "price": 85000,
+      "description": "Rosario elástico práctico y elegante en cuentas azul rey luminoso con acentos celestes, ideal para llevar siempre contigo o complementar la playera Virgen María.",
+      "highlights": [
+        "Diseño elástico cómodo y resistente",
+        "Cuentas en azul rey con separadores plateados",
+        "Cruz metálica labrada de acabado fino"
+      ],
+      "images": [
+        "assets/images/image-Doblada-RosarioElasticoAzul-VMaria-WEB.jpg"
+      ]
+    },
+    {
+      "id": "set-madera-natural",
+      "name": "Set Rosario + Denario Madera",
+      "category": "set",
+      "badge": "56 cm + 18 cm · Set Dúo",
+      "subtitle": "Rosario 56 cm + Pulsera Denario 18 cm en madera café",
+      "price": 100000,
+      "description": "Dúo artesanal completo compuesto por rosario de 56 cm y pulsera denario de 18 cm en cuentas de madera natural café con cruces talladas de madera oscura.",
+      "highlights": [
+        "Incluye Rosario (56 cm) + Denario de muñeca (18 cm)",
+        "Madera natural café liviana y atemporal",
+        "Cruces de madera oscura de estilo clásico unisex"
+      ],
+      "images": [
+        "assets/images/Combo_Virgen_Maria_Madera_2-WEB.jpg",
+        "assets/images/image-Abierto-RosarioElasticoCafe-VMaria-WEB.jpg"
+      ]
+    },
+    {
+      "id": "denario-individual",
+      "name": "Denario Artesanal de Muñeca",
+      "category": "set",
+      "badge": "18 cm · Pulsera Denario",
+      "subtitle": "18 cm · Cuentas artesanales con dije de cruz (Elige tono)",
+      "price": 40000,
+      "variantLabel": "Tono del denario (18 cm)",
+      "variants": ["Rosa Pastel", "Amarillo Solar", "Madera Natural"],
+      "defaultVariant": "Rosa Pastel",
+      "description": "Denario de muñeca de 18 cm tejido a mano con dije de cruz. Perfecto como detalle devocional diario o complemento para tu playera favorita.",
+      "highlights": [
+        "Medida cómoda de muñeca: 18 cm",
+        "Disponible en Rosa Pastel, Amarillo Solar o Madera Natural",
+        "Excelente opción para recordatorios y regalos"
+      ],
+      "images": [
+        "assets/images/Coleccion_Completa_Estudio_2-WEB.jpg",
+        "assets/images/Combo_Virgen_Maria_Madera_2-WEB.jpg"
+      ]
+    }
+  ],
+  "combos": [
+    {
+      "id": "combo-fatima-pastel",
+      "name": "Combo Virgen de Fátima + Rosario Pastel",
+      "eyebrow": "Set Completo Herrera's Designs",
+      "oldPrice": 225000,
+      "price": 200000,
+      "savings": 25000,
+      "variantLabel": "Talla de la playera",
+      "variants": ["S", "M", "L"],
+      "defaultVariant": "M",
+      "includes": [
+        "Playera Virgen de Fátima con perlas ($90.000)",
+        "Rosario Pastel Multicolor 58 cm ($95.000)",
+        "Denario artesanal de muñeca 18 cm ($40.000)"
+      ],
+      "image": "assets/images/image-Combo-Rosario-VFatima-VMaria-Ang1-WEB.jpg",
+      "gallery": [
+        "assets/images/image-Combo-Rosario-VFatima-VMaria-Ang1-WEB.jpg",
+        "assets/images/image-Combo-Rosario-VFatima-VMariaCerca-WEB.jpg",
+        "assets/images/image-Combo-Rosario-VFatima-VMaria-Ang2-WEB.jpg"
+      ]
+    },
+    {
+      "id": "combo-vmaria-madera",
+      "name": "Combo Virgen María + Set Madera Natural",
+      "eyebrow": "Set Completo Herrera's Designs",
+      "oldPrice": 190000,
+      "price": 170000,
+      "savings": 20000,
+      "variantLabel": "Talla de la playera",
+      "variants": ["S", "M", "L"],
+      "defaultVariant": "M",
+      "includes": [
+        "Playera Virgen María Óvalo Floral ($90.000)",
+        "Rosario Madera Natural 56 cm + Denario 18 cm ($100.000)",
+        "Empaque de estudio listo para obsequio"
+      ],
+      "image": "assets/images/Combo_Virgen_Maria_Madera_2-WEB.jpg",
+      "gallery": [
+        "assets/images/Combo_Virgen_Maria_Madera_2-WEB.jpg",
+        "assets/images/image-Abierto-RosarioElasticoCafe-VMaria-WEB.jpg"
+      ]
+    },
+    {
+      "id": "combo-duo-turquesa",
+      "name": "Combo Dúo Playeras + Rosario Turquesa",
+      "eyebrow": "Ahorro Máximo · 3 Piezas",
+      "oldPrice": 275000,
+      "price": 245000,
+      "savings": 30000,
+      "variantLabel": "Talla del dúo (puedes combinar en WhatsApp)",
+      "variants": ["S", "M", "L"],
+      "defaultVariant": "M",
+      "includes": [
+        "Playera Virgen María Óvalo Floral ($90.000)",
+        "Playera Sagrada Familia con cristales ($90.000)",
+        "Rosario Largo Turquesa & Oro 58 cm ($95.000)"
+      ],
+      "image": "assets/images/image-Dobladas-RosarioTurqueda-VMaria-SFamilia-WEB.jpg",
+      "gallery": [
+        "assets/images/image-Dobladas-RosarioTurqueda-VMaria-SFamilia-WEB.jpg",
+        "assets/images/image-Dobladas-RosarioTurqueda-VMaria-SFamiliaAng1-WEB.jpg",
+        "assets/images/image-Dobladas-RosarioTurqueda-VMaria-SFamiliaAng2-WEB.jpg"
+      ]
+    },
+    {
+      "id": "combo-fatima-perlas",
+      "name": "Combo Virgen de Fátima + Rosario Perlas",
+      "eyebrow": "Favorito de Regalo · Perlas & Oro",
+      "oldPrice": 185000,
+      "price": 165000,
+      "savings": 20000,
+      "variantLabel": "Talla de la playera",
+      "variants": ["S", "M", "L"],
+      "defaultVariant": "M",
+      "includes": [
+        "Playera Virgen de Fátima marfil con perlas ($90.000)",
+        "Rosario Perlas Blancas & Corazones Rojos 58 cm ($95.000)",
+        "Combinación armónica de perlas en prenda y rosario"
+      ],
+      "image": "assets/images/image-Abierta-Rosario-VFatima-WEB.jpg",
+      "gallery": [
+        "assets/images/image-Abierta-Rosario-VFatima-WEB.jpg",
+        "assets/images/image-Doblada-Rosario-VFatima-WEB.jpg",
+        "assets/images/image-RosarioLibro-WEB.jpg"
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "¿Cómo debo lavar mi playera para conservar las perlas y cristales?",
+      "a": "Recomendamos lavar la prenda al revés a mano o en ciclo delicado con agua fría y jabón suave. Evita usar blanqueador o secadora de calor alto, y plancha únicamente al revés sin pasar directamente sobre las perlas o la ilustración."
+    },
+    {
+      "q": "¿Cómo funciona el proceso de compra en la página?",
+      "a": "Agrega tus playeras (eligiendo talla S, M o L), rosarios o combos al carrito Mi Pedido. Al hacer clic en Enviar Pedido por WhatsApp, se genera automáticamente tu resumen detallado con total en COP para confirmar envío y pago por Nequi, Daviplata o Bancolombia."
+    },
+    {
+      "q": "¿Puedo combinar otra playera con un rosario diferente en un combo?",
+      "a": "¡Por supuesto! Escríbenos por WhatsApp al +57 316 627 5130 indicándonos tu playera y rosario favoritos y te armamos tu set especial conservando el beneficio de combo."
+    },
+    {
+      "q": "¿Cuánto tarda el envío dentro de Colombia?",
+      "a": "Los despachos a ciudades principales (Bogotá, Medellín, Cali, Barranquilla, Bucaramanga y Eje Cafetero) toman habitualmente entre 2 y 4 días hábiles tras confirmar el pago. Te enviamos número de guía para rastreo puerta a puerta."
+    }
+  ]
+}

@@ -1,12 +1,20 @@
 /* ==========================================================================
    Herrera's Designs — Interactive Boutique Storefront Logic
+   Loads dynamic catalog from catalog.json and supports Live Visual Editor
    ========================================================================== */
 
-const WHATSAPP_NUMBER = '573166275130';
 const STORAGE_KEY = 'herreras_designs_cart_v2';
+const DRAFT_KEY = 'herreras_editor_draft_v1';
 
 const formatCOP = (amount) =>
-  '$' + Number(amount).toLocaleString('es-CO');
+  '$' + Number(amount || 0).toLocaleString('es-CO');
+
+const escapeHtml = (str) =>
+  String(str ?? '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
 
 const WA_ICON_SVG = `
   <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -14,362 +22,7 @@ const WA_ICON_SVG = `
   </svg>
 `;
 
-/* ==========================================================================
-   Catalog Data — 100% Real Studio Photos & Videos from ImagenesWEB
-   ========================================================================== */
-const SHIRTS = [
-  {
-    id: 'playera-fatima',
-    name: 'Playera Virgen de Fátima',
-    badge: 'Marfil · Perlas en Cuello',
-    subtitle: 'Marfil con perlas aplicadas a mano',
-    price: 90000,
-    variantLabel: 'Talla disponible',
-    variants: ['S', 'M', 'L'],
-    defaultVariant: 'M',
-    description:
-      'Diseño original de la Virgen de Fátima sobre algodón marfil suave con delicadas perlas cosidas a mano alrededor del cuello y destellos sobre las rosas.',
-    highlights: [
-      'Algodón peinado suave en tono marfil natural',
-      'Perlas nacaradas aplicadas una por una en cuello y corona',
-      'Ilustración devocional con destellos y caligrafía artesanal',
-      'Disponible en tallas S, M y L · Envío a toda Colombia'
-    ],
-    images: [
-      'assets/images/image-Doblada-Rosario-VFatima-WEB.jpg',
-      'assets/images/image-Abierta-Rosario-VFatima-WEB.jpg',
-      'assets/images/image-Combo-Rosario-VFatima-VMariaCerca-WEB.jpg'
-    ],
-    videos: [
-      {
-        src: 'assets/videos/detalles-perlas.mp4',
-        poster: 'assets/videos/detalles-perlas-poster.jpg',
-        label: 'Video perlas cuello'
-      },
-      {
-        src: 'assets/videos/detalles-brillo.mp4',
-        poster: 'assets/videos/detalles-brillo-poster.jpg',
-        label: 'Video brillo macro'
-      }
-    ]
-  },
-  {
-    id: 'playera-sfamilia',
-    name: 'Playera Sagrada Familia',
-    badge: 'Blanca · Destellos de Cristal',
-    subtitle: 'Blanca clásica con pedrería sutil',
-    price: 90000,
-    variantLabel: 'Talla disponible',
-    variants: ['S', 'M', 'L'],
-    defaultVariant: 'M',
-    description:
-      'Playera blanca clásica de corte cómodo con ilustración artística de la Sagrada Familia en el pecho, iluminada con cristales y destellos aplicados a mano.',
-    highlights: [
-      'Tela blanca de algodón suave y fresco',
-      'Cristales aplicados a mano alrededor del halo y la caligrafía',
-      'Estampado de alta definición estilo acuarela devocional',
-      'Disponible en tallas S, M y L · Lista para regalar'
-    ],
-    images: [
-      'assets/images/image-Doblada-SFamilia-WEB.jpg',
-      'assets/images/image-Doblada-SFamilia-Detalle-WEB.jpg',
-      'assets/images/image-Doblada-SFamiliaLejos-WEB.jpg'
-    ],
-    videos: []
-  },
-  {
-    id: 'playera-vmaria-ovalo',
-    name: 'Playera Virgen María Floral',
-    badge: 'Blanca · Óvalo Floral',
-    subtitle: 'Blanca con óvalo de rosas y cristales',
-    price: 90000,
-    variantLabel: 'Talla disponible',
-    variants: ['S', 'M', 'L'],
-    defaultVariant: 'M',
-    description:
-      'Playera blanca de silueta elegante con óvalo floral de rosas blancas, la oración "Dios te Salve Reina y Madre de Misericordia" y destellos en tono turquesa.',
-    highlights: [
-      'Algodón blanco clásico con excelente caída',
-      'Óvalo floral ilustrado con cristales turquesa y perlas',
-      'Caligrafía fina "Dios te Salve Reina y Madre de Misericordia"',
-      'Disponible en tallas S, M y L'
-    ],
-    images: [
-      'assets/images/image-Doblada-VMariaAng1-WEB.jpg',
-      'assets/images/Combo_Virgen_Maria_Madera_2-WEB.jpg',
-      'assets/images/image-Doblada-RosarioElasticoAzul-VMaria-WEB.jpg'
-    ],
-    videos: []
-  },
-  {
-    id: 'playera-vmaria-marfil',
-    name: 'Playera Virgen María Marfil',
-    badge: 'Marfil · Corona 12 Estrellas',
-    subtitle: 'Marfil orgánica con corona de pedrería',
-    price: 90000,
-    variantLabel: 'Talla disponible',
-    variants: ['S', 'M', 'L'],
-    defaultVariant: 'M',
-    description:
-      'Edición en algodón tono marfil con la Virgen María en manto azul, rosas blancas y corona de doce estrellas en pedrería dorada aplicada a mano.',
-    highlights: [
-      'Tono marfil cálido de estilo boutique',
-      'Corona de 12 estrellas con pedrería dorada y detalles celestes',
-      'Corte favorecedor y cuello acanalado premium',
-      'Disponible en tallas S, M y L'
-    ],
-    images: [
-      'assets/images/image-Doblada-VMaria-WEB.jpg',
-      'assets/images/image-VMaria-Detalle-WEB.jpg',
-      'assets/images/image-Abierto-RosarioElasticoCafe-VMaria-WEB.jpg'
-    ],
-    videos: []
-  }
-];
-
-const ROSARIES = [
-  {
-    id: 'rosario-perlas-corazones',
-    name: 'Rosario Perlas & Corazones Rojos',
-    category: 'largo',
-    badge: '58 cm · Rosario Largo',
-    subtitle: '58 cm · Perlas blancas, corazones rojos y cruz dorada',
-    price: 95000,
-    description:
-      'Rosario largo artesanal elaborado con perlas blancas nacaradas, cuentas en forma de corazón rojo rubí, centro devocional y crucifijo en baño dorado.',
-    highlights: [
-      'Longitud aproximada: 58 cm',
-      'Perlas blancas suaves combinadas con corazones rojos',
-      'Medalla central y cruz en tono dorado clásico'
-    ],
-    images: [
-      'assets/images/image-RosarioLibro-WEB.jpg',
-      'assets/images/image-Doblada-Rosario-VFatima-WEB.jpg',
-      'assets/images/image-Abierta-Rosario-VFatima-WEB.jpg'
-    ]
-  },
-  {
-    id: 'rosario-turquesa-oro',
-    name: 'Rosario Largo Turquesa & Oro',
-    category: 'largo',
-    badge: '58 cm · Rosario Largo',
-    subtitle: '58 cm · Cuentas turquesa luminoso, medalla y cruz',
-    price: 95000,
-    description:
-      'Rosario largo tejido cuenta por cuenta en tono turquesa cristalino con separadores dorados, medalla devocional plateada y crucifijo labrado.',
-    highlights: [
-      'Longitud aproximada: 58 cm',
-      'Cuentas turquesa facetadas de gran luminosidad',
-      'Medalla devocional y crucifijo metálico detallado'
-    ],
-    images: [
-      'assets/images/image-Dobladas-RosarioTurqueda-VMaria-SFamilia-WEB.jpg',
-      'assets/images/image-Dobladas-RosarioTurqueda-VMaria-SFamiliaAng1-WEB.jpg',
-      'assets/images/image-Dobladas-RosarioTurqueda-VMaria-SFamiliaAng2-WEB.jpg'
-    ]
-  },
-  {
-    id: 'rosario-pastel-medalla',
-    name: 'Rosario Pastel Multicolor & Plata',
-    category: 'largo',
-    badge: '58 cm · Rosario Largo',
-    subtitle: '58 cm · Madera crema, acentos pastel y Medalla Milagrosa',
-    price: 95000,
-    description:
-      'Rosario largo de 58 cm en cuentas tono madera crema natural con delicados acentos pastel (menta, rosa, lila y turquesa), Medalla Milagrosa y cruz de San Benito.',
-    highlights: [
-      'Longitud aproximada: 58 cm',
-      'Cuentas naturales combinadas con tonos pastel suaves',
-      'Centro Medalla Milagrosa y cruz plateada de San Benito'
-    ],
-    images: [
-      'assets/images/image-Combo-Rosario-VFatima-VMariaCerca-WEB.jpg',
-      'assets/images/image-Combo-Rosario-VFatima-VMaria-Ang1-WEB.jpg',
-      'assets/images/image-Combo-Rosario-VFatima-VMaria-Ang2-WEB.jpg'
-    ]
-  },
-  {
-    id: 'rosario-rubi-rosas',
-    name: 'Rosario Cristal Rubí & Rosas',
-    category: 'largo',
-    badge: '55 cm · Cristal & San Benito',
-    subtitle: '55 cm · Cristal rojo rubí, rosas rosadas y San Benito',
-    price: 90000,
-    description:
-      'Rosario de 55 cm en cristal facetado rojo rubí profundo con cuentas talladas en forma de rosa, medallas de San Benito y crucifijo plateado.',
-    highlights: [
-      'Longitud aproximada: 55 cm',
-      'Cristal facetado rojo intenso con cuentas de rosa',
-      'Medalla protectora de San Benito y crucifijo plateado'
-    ],
-    images: ['assets/images/image-Manor-Rosario-Rosas-WEB.jpg']
-  },
-  {
-    id: 'rosario-estrellas-rosa',
-    name: 'Rosario Rosa Pastel & Estrellas',
-    category: 'mediano',
-    badge: '52 cm · Rosario Mediano',
-    subtitle: '52 cm · Cuentas rosa palo con estrellitas pastel',
-    price: 85000,
-    description:
-      'Delicado rosario artesanal de 52 cm en cuentas tono rosa pastel nacarado, detalles de estrellas multicolor suaves, medalla ovalada y crucifijo plateado.',
-    highlights: [
-      'Longitud aproximada: 52 cm',
-      'Diseño ligero y femenino en rosa pastel con estrellas',
-      'Ideal para primera comunión o regalo especial'
-    ],
-    images: ['assets/images/image-Mano-Rosario-Estrellas-WEB.jpg']
-  },
-  {
-    id: 'rosario-elastico-azul',
-    name: 'Rosario Elástico Azul Rey',
-    category: 'mediano',
-    badge: 'Mediano · Elástico Artesanal',
-    subtitle: 'Cuentas azul rey vibrante con cruz metálica labrada',
-    price: 85000,
-    description:
-      'Rosario elástico práctico y elegante en cuentas azul rey luminoso con acentos celestes, ideal para llevar siempre contigo o complementar la playera Virgen María.',
-    highlights: [
-      'Diseño elástico cómodo y resistente',
-      'Cuentas en azul rey con separadores plateados',
-      'Cruz metálica labrada de acabado fino'
-    ],
-    images: ['assets/images/image-Doblada-RosarioElasticoAzul-VMaria-WEB.jpg']
-  },
-  {
-    id: 'set-madera-natural',
-    name: 'Set Rosario + Denario Madera',
-    category: 'set',
-    badge: '56 cm + 18 cm · Set Dúo',
-    subtitle: 'Rosario 56 cm + Pulsera Denario 18 cm en madera café',
-    price: 100000,
-    description:
-      'Dúo artesanal completo compuesto por rosario de 56 cm y pulsera denario de 18 cm en cuentas de madera natural café con cruces talladas de madera oscura.',
-    highlights: [
-      'Incluye Rosario (56 cm) + Denario de muñeca (18 cm)',
-      'Madera natural café liviana y atemporal',
-      'Cruces de madera oscura de estilo clásico unisex'
-    ],
-    images: [
-      'assets/images/Combo_Virgen_Maria_Madera_2-WEB.jpg',
-      'assets/images/image-Abierto-RosarioElasticoCafe-VMaria-WEB.jpg'
-    ]
-  },
-  {
-    id: 'denario-individual',
-    name: 'Denario Artesanal de Muñeca',
-    category: 'set',
-    badge: '18 cm · Pulsera Denario',
-    subtitle: '18 cm · Cuentas artesanales con dije de cruz (Elige tono)',
-    price: 40000,
-    variantLabel: 'Tono del denario (18 cm)',
-    variants: ['Rosa Pastel', 'Amarillo Solar', 'Madera Natural'],
-    defaultVariant: 'Rosa Pastel',
-    description:
-      'Denario de muñeca de 18 cm tejido a mano con dije de cruz. Perfecto como detalle devocional diario o complemento para tu playera favorita.',
-    highlights: [
-      'Medida cómoda de muñeca: 18 cm',
-      'Disponible en Rosa Pastel, Amarillo Solar o Madera Natural',
-      'Excelente opción para recordatorios y regalos'
-    ],
-    images: [
-      'assets/images/Coleccion_Completa_Estudio_2-WEB.jpg',
-      'assets/images/Combo_Virgen_Maria_Madera_2-WEB.jpg'
-    ]
-  }
-];
-
-const COMBOS = [
-  {
-    id: 'combo-fatima-pastel',
-    name: 'Combo Virgen de Fátima + Rosario Pastel',
-    eyebrow: 'Set Completo Herrera\'s Designs',
-    oldPrice: 225000,
-    price: 200000,
-    savings: 25000,
-    variantLabel: 'Talla de la playera',
-    variants: ['S', 'M', 'L'],
-    defaultVariant: 'M',
-    includes: [
-      'Playera Virgen de Fátima con perlas ($90.000)',
-      'Rosario Pastel Multicolor 58 cm ($95.000)',
-      'Denario artesanal de muñeca 18 cm ($40.000)'
-    ],
-    image: 'assets/images/image-Combo-Rosario-VFatima-VMaria-Ang1-WEB.jpg',
-    gallery: [
-      'assets/images/image-Combo-Rosario-VFatima-VMaria-Ang1-WEB.jpg',
-      'assets/images/image-Combo-Rosario-VFatima-VMariaCerca-WEB.jpg',
-      'assets/images/image-Combo-Rosario-VFatima-VMaria-Ang2-WEB.jpg'
-    ]
-  },
-  {
-    id: 'combo-vmaria-madera',
-    name: 'Combo Virgen María + Set Madera Natural',
-    eyebrow: 'Set Completo Herrera\'s Designs',
-    oldPrice: 190000,
-    price: 170000,
-    savings: 20000,
-    variantLabel: 'Talla de la playera',
-    variants: ['S', 'M', 'L'],
-    defaultVariant: 'M',
-    includes: [
-      'Playera Virgen María Óvalo Floral ($90.000)',
-      'Rosario Madera Natural 56 cm + Denario 18 cm ($100.000)',
-      'Empaque de estudio listo para obsequio'
-    ],
-    image: 'assets/images/Combo_Virgen_Maria_Madera_2-WEB.jpg',
-    gallery: [
-      'assets/images/Combo_Virgen_Maria_Madera_2-WEB.jpg',
-      'assets/images/image-Abierto-RosarioElasticoCafe-VMaria-WEB.jpg'
-    ]
-  },
-  {
-    id: 'combo-duo-turquesa',
-    name: 'Combo Dúo Playeras + Rosario Turquesa',
-    eyebrow: 'Ahorro Máximo · 3 Piezas',
-    oldPrice: 275000,
-    price: 245000,
-    savings: 30000,
-    variantLabel: 'Talla del dúo (puedes combinar en WhatsApp)',
-    variants: ['S', 'M', 'L'],
-    defaultVariant: 'M',
-    includes: [
-      'Playera Virgen María Óvalo Floral ($90.000)',
-      'Playera Sagrada Familia con cristales ($90.000)',
-      'Rosario Largo Turquesa & Oro 58 cm ($95.000)'
-    ],
-    image: 'assets/images/image-Dobladas-RosarioTurqueda-VMaria-SFamilia-WEB.jpg',
-    gallery: [
-      'assets/images/image-Dobladas-RosarioTurqueda-VMaria-SFamilia-WEB.jpg',
-      'assets/images/image-Dobladas-RosarioTurqueda-VMaria-SFamiliaAng1-WEB.jpg',
-      'assets/images/image-Dobladas-RosarioTurqueda-VMaria-SFamiliaAng2-WEB.jpg'
-    ]
-  },
-  {
-    id: 'combo-fatima-perlas',
-    name: 'Combo Virgen de Fátima + Rosario Perlas',
-    eyebrow: 'Favorito de Regalo · Perlas & Oro',
-    oldPrice: 185000,
-    price: 165000,
-    savings: 20000,
-    variantLabel: 'Talla de la playera',
-    variants: ['S', 'M', 'L'],
-    defaultVariant: 'M',
-    includes: [
-      'Playera Virgen de Fátima marfil con perlas ($90.000)',
-      'Rosario Perlas Blancas & Corazones Rojos 58 cm ($95.000)',
-      'Combinación armónica de perlas en prenda y rosario'
-    ],
-    image: 'assets/images/image-Abierta-Rosario-VFatima-WEB.jpg',
-    gallery: [
-      'assets/images/image-Abierta-Rosario-VFatima-WEB.jpg',
-      'assets/images/image-Doblada-Rosario-VFatima-WEB.jpg',
-      'assets/images/image-RosarioLibro-WEB.jpg'
-    ]
-  }
-];
-
-/* Complete 21-photo Lookbook ensuring every single Drive photo is featured */
+/* Complete 21-photo Studio Lookbook */
 const LOOKBOOK_PHOTOS = [
   {
     src: 'assets/images/Coleccion_Completa_Estudio_2-WEB.jpg',
@@ -479,8 +132,21 @@ const LOOKBOOK_PHOTOS = [
 ];
 
 /* ==========================================================================
-   App State
+   Runtime Catalog & State
    ========================================================================== */
+let catalog = {
+  site: {
+    brandName: "Herrera's Designs",
+    brandSub: 'Boutique Devocional · Colombia',
+    whatsapp: '573166275130',
+    whatsappDisplay: '+57 316 627 5130'
+  },
+  shirts: [],
+  rosaries: [],
+  combos: [],
+  faqs: []
+};
+
 const state = {
   selectedVariants: {},
   rosaryFilter: 'all',
@@ -490,15 +156,14 @@ const state = {
   lightboxIndex: 0
 };
 
-SHIRTS.forEach((s) => {
-  state.selectedVariants[s.id] = s.defaultVariant;
-});
-ROSARIES.forEach((r) => {
-  if (r.defaultVariant) state.selectedVariants[r.id] = r.defaultVariant;
-});
-COMBOS.forEach((c) => {
-  state.selectedVariants[c.id] = c.defaultVariant;
-});
+function isEditModeActive() {
+  const params = new URLSearchParams(window.location.search);
+  return params.has('editar') || window.location.hash === '#editar';
+}
+
+function getWhatsAppNumber() {
+  return String(catalog.site?.whatsapp || '573166275130').replace(/\D/g, '');
+}
 
 function loadCart() {
   try {
@@ -517,8 +182,22 @@ function saveCart() {
   }
 }
 
+function initDefaultVariants() {
+  (catalog.shirts || []).forEach((s) => {
+    if (!state.selectedVariants[s.id]) state.selectedVariants[s.id] = s.defaultVariant || 'M';
+  });
+  (catalog.rosaries || []).forEach((r) => {
+    if (r.defaultVariant && !state.selectedVariants[r.id]) {
+      state.selectedVariants[r.id] = r.defaultVariant;
+    }
+  });
+  (catalog.combos || []).forEach((c) => {
+    if (!state.selectedVariants[c.id]) state.selectedVariants[c.id] = c.defaultVariant || 'M';
+  });
+}
+
 /* ==========================================================================
-   Toast Helper
+   Toast & WhatsApp Helpers
    ========================================================================== */
 let toastTimer = null;
 function showToast(message) {
@@ -529,15 +208,50 @@ function showToast(message) {
   clearTimeout(toastTimer);
   toastTimer = setTimeout(() => {
     toast.classList.remove('show');
-  }, 2900);
+  }, 3100);
+}
+
+function openWhatsApp(text) {
+  const url = `https://wa.me/${getWhatsAppNumber()}?text=${encodeURIComponent(text)}`;
+  window.open(url, '_blank', 'noopener,noreferrer');
 }
 
 /* ==========================================================================
-   WhatsApp Helper
+   Apply Site-Level Editable Texts & WhatsApp Links
    ========================================================================== */
-function openWhatsApp(text) {
-  const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`;
-  window.open(url, '_blank', 'noopener,noreferrer');
+function applySiteFields() {
+  const site = catalog.site || {};
+
+  document.querySelectorAll('[data-site-field]').forEach((el) => {
+    const key = el.dataset.siteField;
+    if (site[key] !== undefined && document.activeElement !== el) {
+      el.textContent = site[key];
+    }
+  });
+
+  if (site.brandName) {
+    document.title = `${site.brandName} — ${site.brandSub || 'Boutique Devocional'}`;
+    const mono = document.getElementById('brandMonogram');
+    if (mono) mono.textContent = site.brandName.trim().charAt(0).toUpperCase() || 'H';
+  }
+
+  const waDigits = getWhatsAppNumber();
+  const waDisplay = site.whatsappDisplay || `+${waDigits}`;
+
+  document.querySelectorAll('[data-wa-display]').forEach((el) => {
+    el.textContent = waDisplay;
+  });
+
+  document.querySelectorAll('[data-wa-link]').forEach((link) => {
+    const brand = site.brandName || "Herrera's Designs";
+    const msg = `Hola ${brand}, estoy viendo su catálogo y quisiera información.`;
+    link.href = `https://wa.me/${waDigits}?text=${encodeURIComponent(msg)}`;
+  });
+
+  const filterAll = document.getElementById('filterAllBtn');
+  if (filterAll) {
+    filterAll.textContent = `Todos (${(catalog.rosaries || []).length})`;
+  }
 }
 
 /* ==========================================================================
@@ -547,114 +261,119 @@ function renderShirts() {
   const grid = document.getElementById('shirtsGrid');
   if (!grid) return;
 
-  grid.innerHTML = SHIRTS.map((item) => {
-    const selectedSize = state.selectedVariants[item.id] || 'M';
-    const hasVideos = item.videos && item.videos.length > 0;
+  grid.innerHTML = (catalog.shirts || [])
+    .map((item) => {
+      const selectedSize = state.selectedVariants[item.id] || item.defaultVariant || 'M';
+      const hasVideos = item.videos && item.videos.length > 0;
+      const imgs = item.images && item.images.length ? item.images : ['assets/images/image-Doblada-VMaria-WEB.jpg'];
 
-    return `
-      <article class="product-card" data-product-id="${item.id}">
-        <div class="product-media">
-          <img
-            src="${item.images[0]}"
-            alt="${item.name} — ${item.subtitle}"
-            class="product-media-img"
-           
-            data-open-quickview="shirt:${item.id}"
-          />
-          <span class="product-badge">${item.badge}</span>
-          ${
-            hasVideos
-              ? `<button
-                   type="button"
-                   class="product-video-chip"
-                   data-open-video="${item.videos[0].src}"
-                   data-video-title="${item.name} — Perlas y cristales en movimiento"
-                   aria-label="Ver video real de ${item.name}"
-                   title="Ver video real de detalles"
-                 >
-                   <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                     <polygon points="6 4 20 12 6 20 6 4"/>
-                   </svg>
-                 </button>`
-              : ''
-          }
-          <button type="button" class="product-zoom-btn" data-open-quickview="shirt:${item.id}">
-            Ver detalles ↗
-          </button>
-        </div>
-
-        <div class="product-thumbs" aria-label="Vistas de ${item.name}">
-          ${item.images
-            .map(
-              (src, idx) => `
-            <button
-              type="button"
-              class="product-thumb-btn ${idx === 0 ? 'active' : ''}"
-              data-swap-img="${src}"
-              aria-label="Vista ${idx + 1} de ${item.name}"
-            >
-              <img src="${src}" alt="" />
-            </button>`
-            )
-            .join('')}
-          ${
-            hasVideos
-              ? `<button
-                   type="button"
-                   class="product-thumb-btn product-thumb-btn--video"
-                   data-open-video="${item.videos[0].src}"
-                   data-video-title="${item.name} — Detalles artesanales en video"
-                   aria-label="Reproducir video de ${item.name}"
-                   title="Ver video de detalles"
-                 >▶</button>`
-              : ''
-          }
-        </div>
-
-        <div class="product-body">
-          <span class="product-subtitle">${item.subtitle}</span>
-          <h3 class="product-title">${item.name}</h3>
-          <p class="product-desc">${item.description}</p>
-
-          <div class="product-price-row">
-            <span class="product-price">${formatCOP(item.price)} <small>COP</small></span>
-            <span class="product-meta-note">Envío nacional</span>
+      return `
+        <article class="product-card" data-product-id="${escapeHtml(item.id)}" data-card-kind="shirts">
+          <div class="product-media">
+            <img
+              src="${escapeHtml(imgs[0])}"
+              alt="${escapeHtml(item.name)} — ${escapeHtml(item.subtitle)}"
+              class="product-media-img"
+              data-open-quickview="shirt:${escapeHtml(item.id)}"
+            />
+            <span class="product-badge" data-edit-kind="shirts" data-edit-id="${escapeHtml(item.id)}" data-edit-field="badge">${escapeHtml(item.badge)}</span>
+            ${
+              hasVideos
+                ? `<button
+                     type="button"
+                     class="product-video-chip"
+                     data-open-video="${escapeHtml(item.videos[0].src)}"
+                     data-video-title="${escapeHtml(item.name)} — Perlas y cristales en movimiento"
+                     aria-label="Ver video real de ${escapeHtml(item.name)}"
+                     title="Ver video real de detalles"
+                   >
+                     <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                       <polygon points="6 4 20 12 6 20 6 4"/>
+                     </svg>
+                   </button>`
+                : ''
+            }
+            <button type="button" class="product-zoom-btn" data-open-quickview="shirt:${escapeHtml(item.id)}">
+              Ver detalles ↗
+            </button>
           </div>
 
-          <div class="variant-group">
-            <span class="variant-label">${item.variantLabel}</span>
-            <div class="variant-options" role="group" aria-label="Elegir talla para ${item.name}">
-              ${item.variants
-                .map(
-                  (size) => `
-                <button
-                  type="button"
-                  class="variant-btn ${selectedSize === size ? 'active' : ''}"
-                  data-select-variant="${item.id}:${size}"
-                >${size}</button>`
-                )
-                .join('')}
+          <div class="product-thumbs" aria-label="Vistas de ${escapeHtml(item.name)}">
+            ${imgs
+              .map(
+                (src, idx) => `
+              <button
+                type="button"
+                class="product-thumb-btn ${idx === 0 ? 'active' : ''}"
+                data-swap-img="${escapeHtml(src)}"
+                aria-label="Vista ${idx + 1} de ${escapeHtml(item.name)}"
+              >
+                <img src="${escapeHtml(src)}" alt="" />
+              </button>`
+              )
+              .join('')}
+            ${
+              hasVideos
+                ? `<button
+                     type="button"
+                     class="product-thumb-btn product-thumb-btn--video"
+                     data-open-video="${escapeHtml(item.videos[0].src)}"
+                     data-video-title="${escapeHtml(item.name)} — Detalles artesanales en video"
+                     aria-label="Reproducir video de ${escapeHtml(item.name)}"
+                     title="Ver video de detalles"
+                   >▶</button>`
+                : ''
+            }
+          </div>
+
+          <div class="product-body">
+            <span class="product-subtitle" data-edit-kind="shirts" data-edit-id="${escapeHtml(item.id)}" data-edit-field="subtitle">${escapeHtml(item.subtitle)}</span>
+            <h3 class="product-title" data-edit-kind="shirts" data-edit-id="${escapeHtml(item.id)}" data-edit-field="name">${escapeHtml(item.name)}</h3>
+            <p class="product-desc" data-edit-kind="shirts" data-edit-id="${escapeHtml(item.id)}" data-edit-field="description">${escapeHtml(item.description)}</p>
+
+            <div class="product-price-row">
+              <span class="product-price">
+                <span data-edit-kind="shirts" data-edit-id="${escapeHtml(item.id)}" data-edit-field="price" data-edit-type="price">${formatCOP(item.price)}</span>
+                <small>COP</small>
+              </span>
+              <span class="product-meta-note">Envío nacional</span>
+            </div>
+
+            <div class="variant-group">
+              <span class="variant-label">${escapeHtml(item.variantLabel || 'Talla disponible')}</span>
+              <div class="variant-options" role="group" aria-label="Elegir talla para ${escapeHtml(item.name)}">
+                ${(item.variants || ['S', 'M', 'L'])
+                  .map(
+                    (size) => `
+                  <button
+                    type="button"
+                    class="variant-btn ${selectedSize === size ? 'active' : ''}"
+                    data-select-variant="${escapeHtml(item.id)}:${escapeHtml(size)}"
+                  >${escapeHtml(size)}</button>`
+                  )
+                  .join('')}
+              </div>
+            </div>
+
+            <div class="product-actions">
+              <button type="button" class="btn-add-card" data-add-item="shirt:${escapeHtml(item.id)}">
+                Agregar al Pedido
+              </button>
+              <button
+                type="button"
+                class="btn-wa-icon"
+                data-wa-item="shirt:${escapeHtml(item.id)}"
+                aria-label="Consultar ${escapeHtml(item.name)} por WhatsApp"
+                title="Pedir por WhatsApp"
+              >
+                ${WA_ICON_SVG}
+              </button>
             </div>
           </div>
-
-          <div class="product-actions">
-            <button type="button" class="btn-add-card" data-add-item="shirt:${item.id}">
-              Agregar al Pedido
-            </button>
-            <button
-              type="button"
-              class="btn-wa-icon"
-              data-wa-item="shirt:${item.id}"
-              aria-label="Consultar ${item.name} por WhatsApp"
-              title="Pedir por WhatsApp"
-            >
-              ${WA_ICON_SVG}
-            </button>
-          </div>
-        </div>
-      </article>
-    `;
-  }).join('');
+        </article>
+      `;
+    })
+    .join('');
 }
 
 /* ==========================================================================
@@ -664,44 +383,45 @@ function renderRosaries() {
   const grid = document.getElementById('rosariesGrid');
   if (!grid) return;
 
+  const list = catalog.rosaries || [];
   const filtered =
     state.rosaryFilter === 'all'
-      ? ROSARIES
-      : ROSARIES.filter((r) => r.category === state.rosaryFilter);
+      ? list
+      : list.filter((r) => r.category === state.rosaryFilter);
 
   grid.innerHTML = filtered
     .map((item) => {
-      const selectedTone = item.variants ? state.selectedVariants[item.id] : null;
+      const selectedTone = item.variants ? state.selectedVariants[item.id] || item.defaultVariant : null;
+      const imgs = item.images && item.images.length ? item.images : ['assets/images/image-RosarioLibro-WEB.jpg'];
 
       return `
-        <article class="product-card" data-product-id="${item.id}">
+        <article class="product-card" data-product-id="${escapeHtml(item.id)}" data-card-kind="rosaries">
           <div class="product-media">
             <img
-              src="${item.images[0]}"
-              alt="${item.name} — ${item.subtitle}"
+              src="${escapeHtml(imgs[0])}"
+              alt="${escapeHtml(item.name)} — ${escapeHtml(item.subtitle)}"
               class="product-media-img"
-             
-              data-open-quickview="rosary:${item.id}"
+              data-open-quickview="rosary:${escapeHtml(item.id)}"
             />
-            <span class="product-badge">${item.badge}</span>
-            <button type="button" class="product-zoom-btn" data-open-quickview="rosary:${item.id}">
+            <span class="product-badge" data-edit-kind="rosaries" data-edit-id="${escapeHtml(item.id)}" data-edit-field="badge">${escapeHtml(item.badge)}</span>
+            <button type="button" class="product-zoom-btn" data-open-quickview="rosary:${escapeHtml(item.id)}">
               Ver detalles ↗
             </button>
           </div>
 
           ${
-            item.images.length > 1
-              ? `<div class="product-thumbs" aria-label="Vistas de ${item.name}">
-                  ${item.images
+            imgs.length > 1
+              ? `<div class="product-thumbs" aria-label="Vistas de ${escapeHtml(item.name)}">
+                  ${imgs
                     .map(
                       (src, idx) => `
                     <button
                       type="button"
                       class="product-thumb-btn ${idx === 0 ? 'active' : ''}"
-                      data-swap-img="${src}"
-                      aria-label="Vista ${idx + 1} de ${item.name}"
+                      data-swap-img="${escapeHtml(src)}"
+                      aria-label="Vista ${idx + 1} de ${escapeHtml(item.name)}"
                     >
-                      <img src="${src}" alt="" />
+                      <img src="${escapeHtml(src)}" alt="" />
                     </button>`
                     )
                     .join('')}
@@ -710,19 +430,22 @@ function renderRosaries() {
           }
 
           <div class="product-body">
-            <span class="product-subtitle">${item.subtitle}</span>
-            <h3 class="product-title">${item.name}</h3>
-            <p class="product-desc">${item.description}</p>
+            <span class="product-subtitle" data-edit-kind="rosaries" data-edit-id="${escapeHtml(item.id)}" data-edit-field="subtitle">${escapeHtml(item.subtitle)}</span>
+            <h3 class="product-title" data-edit-kind="rosaries" data-edit-id="${escapeHtml(item.id)}" data-edit-field="name">${escapeHtml(item.name)}</h3>
+            <p class="product-desc" data-edit-kind="rosaries" data-edit-id="${escapeHtml(item.id)}" data-edit-field="description">${escapeHtml(item.description)}</p>
 
             <div class="product-price-row">
-              <span class="product-price">${formatCOP(item.price)} <small>COP</small></span>
+              <span class="product-price">
+                <span data-edit-kind="rosaries" data-edit-id="${escapeHtml(item.id)}" data-edit-field="price" data-edit-type="price">${formatCOP(item.price)}</span>
+                <small>COP</small>
+              </span>
               <span class="product-meta-note">Hecho a mano</span>
             </div>
 
             ${
               item.variants
                 ? `<div class="variant-group">
-                     <span class="variant-label">${item.variantLabel}</span>
+                     <span class="variant-label">${escapeHtml(item.variantLabel || 'Opción')}</span>
                      <div class="variant-options">
                        ${item.variants
                          .map(
@@ -730,8 +453,8 @@ function renderRosaries() {
                          <button
                            type="button"
                            class="variant-btn ${selectedTone === tone ? 'active' : ''}"
-                           data-select-variant="${item.id}:${tone}"
-                         >${tone}</button>`
+                           data-select-variant="${escapeHtml(item.id)}:${escapeHtml(tone)}"
+                         >${escapeHtml(tone)}</button>`
                          )
                          .join('')}
                      </div>
@@ -740,14 +463,14 @@ function renderRosaries() {
             }
 
             <div class="product-actions">
-              <button type="button" class="btn-add-card" data-add-item="rosary:${item.id}">
+              <button type="button" class="btn-add-card" data-add-item="rosary:${escapeHtml(item.id)}">
                 Agregar al Pedido
               </button>
               <button
                 type="button"
                 class="btn-wa-icon"
-                data-wa-item="rosary:${item.id}"
-                aria-label="Consultar ${item.name} por WhatsApp"
+                data-wa-item="rosary:${escapeHtml(item.id)}"
+                aria-label="Consultar ${escapeHtml(item.name)} por WhatsApp"
                 title="Pedir por WhatsApp"
               >
                 ${WA_ICON_SVG}
@@ -767,68 +490,103 @@ function renderCombos() {
   const grid = document.getElementById('combosGrid');
   if (!grid) return;
 
-  grid.innerHTML = COMBOS.map((combo) => {
-    const selectedSize = state.selectedVariants[combo.id] || 'M';
+  grid.innerHTML = (catalog.combos || [])
+    .map((combo) => {
+      const selectedSize = state.selectedVariants[combo.id] || combo.defaultVariant || 'M';
+      const savings = Math.max(0, Number(combo.oldPrice || 0) - Number(combo.price || 0));
+      combo.savings = savings;
 
-    return `
-      <article class="combo-card" data-product-id="${combo.id}">
-        <div class="combo-media" data-open-quickview="combo:${combo.id}">
-          <img src="${combo.image}" alt="${combo.name}" />
-          <span class="combo-savings-badge">Ahorra ${formatCOP(combo.savings)} COP</span>
-        </div>
-
-        <div class="combo-body">
-          <span class="combo-eyebrow">${combo.eyebrow}</span>
-          <h3 class="combo-title">${combo.name}</h3>
-
-          <ul class="combo-includes">
-            ${combo.includes.map((line) => `<li>${line}</li>`).join('')}
-          </ul>
-
-          <div class="combo-pricing">
-            <span class="combo-old-price">${formatCOP(combo.oldPrice)}</span>
-            <span class="combo-new-price">${formatCOP(combo.price)} COP</span>
-            <span class="combo-save-text">-${formatCOP(combo.savings)}</span>
+      return `
+        <article class="combo-card" data-product-id="${escapeHtml(combo.id)}" data-card-kind="combos">
+          <div class="combo-media" data-open-quickview="combo:${escapeHtml(combo.id)}">
+            <img src="${escapeHtml(combo.image)}" alt="${escapeHtml(combo.name)}" />
+            <span class="combo-savings-badge" data-combo-savings-badge="${escapeHtml(combo.id)}">Ahorra ${formatCOP(savings)} COP</span>
           </div>
 
-          <div class="variant-group">
-            <span class="variant-label">${combo.variantLabel}</span>
-            <div class="variant-options">
-              ${combo.variants
+          <div class="combo-body">
+            <span class="combo-eyebrow" data-edit-kind="combos" data-edit-id="${escapeHtml(combo.id)}" data-edit-field="eyebrow">${escapeHtml(combo.eyebrow)}</span>
+            <h3 class="combo-title" data-edit-kind="combos" data-edit-id="${escapeHtml(combo.id)}" data-edit-field="name">${escapeHtml(combo.name)}</h3>
+
+            <ul class="combo-includes">
+              ${(combo.includes || [])
                 .map(
-                  (size) => `
-                <button
-                  type="button"
-                  class="variant-btn ${selectedSize === size ? 'active' : ''}"
-                  data-select-variant="${combo.id}:${size}"
-                >${size}</button>`
+                  (line, i) =>
+                    `<li data-edit-kind="combos" data-edit-id="${escapeHtml(combo.id)}" data-edit-field="includes.${i}">${escapeHtml(line)}</li>`
                 )
                 .join('')}
+            </ul>
+
+            <div class="combo-pricing">
+              <span class="combo-old-price" data-edit-kind="combos" data-edit-id="${escapeHtml(combo.id)}" data-edit-field="oldPrice" data-edit-type="price">${formatCOP(combo.oldPrice)}</span>
+              <span class="combo-new-price">
+                <span data-edit-kind="combos" data-edit-id="${escapeHtml(combo.id)}" data-edit-field="price" data-edit-type="price">${formatCOP(combo.price)}</span> COP
+              </span>
+              <span class="combo-save-text" data-combo-save-short="${escapeHtml(combo.id)}">-${formatCOP(savings)}</span>
+            </div>
+
+            <div class="variant-group">
+              <span class="variant-label">${escapeHtml(combo.variantLabel || 'Talla de la playera')}</span>
+              <div class="variant-options">
+                ${(combo.variants || ['S', 'M', 'L'])
+                  .map(
+                    (size) => `
+                  <button
+                    type="button"
+                    class="variant-btn ${selectedSize === size ? 'active' : ''}"
+                    data-select-variant="${escapeHtml(combo.id)}:${escapeHtml(size)}"
+                  >${escapeHtml(size)}</button>`
+                  )
+                  .join('')}
+              </div>
+            </div>
+
+            <div class="combo-actions">
+              <button type="button" class="btn-add-combo" data-add-item="combo:${escapeHtml(combo.id)}">
+                Agregar Combo al Pedido
+              </button>
+              <button
+                type="button"
+                class="btn-wa-icon"
+                data-wa-item="combo:${escapeHtml(combo.id)}"
+                aria-label="Consultar ${escapeHtml(combo.name)} por WhatsApp"
+                title="Pedir Combo por WhatsApp"
+              >
+                ${WA_ICON_SVG}
+              </button>
             </div>
           </div>
-
-          <div class="combo-actions">
-            <button type="button" class="btn-add-combo" data-add-item="combo:${combo.id}">
-              Agregar Combo al Pedido
-            </button>
-            <button
-              type="button"
-              class="btn-wa-icon"
-              data-wa-item="combo:${combo.id}"
-              aria-label="Consultar ${combo.name} por WhatsApp"
-              title="Pedir Combo por WhatsApp"
-            >
-              ${WA_ICON_SVG}
-            </button>
-          </div>
-        </div>
-      </article>
-    `;
-  }).join('');
+        </article>
+      `;
+    })
+    .join('');
 }
 
 /* ==========================================================================
-   Render Studio Lookbook Gallery (8 initial, expandable to all 21)
+   Render FAQs
+   ========================================================================== */
+function renderFaqs() {
+  const list = document.getElementById('faqList');
+  if (!list) return;
+
+  list.innerHTML = (catalog.faqs || [])
+    .map(
+      (faq, idx) => `
+      <div class="faq-item ${idx === 0 ? 'open' : ''}">
+        <button type="button" class="faq-btn" aria-expanded="${idx === 0 ? 'true' : 'false'}">
+          <span data-edit-kind="faqs" data-edit-id="${idx}" data-edit-field="q">${escapeHtml(faq.q)}</span>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="6 9 12 15 18 9"/>
+          </svg>
+        </button>
+        <div class="faq-answer" data-edit-kind="faqs" data-edit-id="${idx}" data-edit-field="a">${escapeHtml(faq.a)}</div>
+      </div>
+    `
+    )
+    .join('');
+}
+
+/* ==========================================================================
+   Render Studio Lookbook Gallery
    ========================================================================== */
 function renderLookbook() {
   const grid = document.getElementById('lookbookGrid');
@@ -853,10 +611,10 @@ function renderLookbook() {
           type="button"
           class="lookbook-item ${extraClass}"
           data-lookbook-index="${index}"
-          aria-label="Ampliar: ${photo.caption}"
+          aria-label="Ampliar: ${escapeHtml(photo.caption)}"
         >
-          <img src="${photo.src}" alt="${photo.caption}" />
-          <span class="lookbook-caption">${photo.caption}</span>
+          <img src="${escapeHtml(photo.src)}" alt="${escapeHtml(photo.caption)}" />
+          <span class="lookbook-caption">${escapeHtml(photo.caption)}</span>
         </button>
       `;
     })
@@ -869,13 +627,25 @@ function renderLookbook() {
   }
 }
 
+function renderAll() {
+  initDefaultVariants();
+  applySiteFields();
+  renderShirts();
+  renderRosaries();
+  renderCombos();
+  renderFaqs();
+  renderLookbook();
+  renderCart();
+  window.dispatchEvent(new CustomEvent('herreras:rendered'));
+}
+
 /* ==========================================================================
    Cart Operations
    ========================================================================== */
 function findCatalogItem(type, id) {
-  if (type === 'shirt') return SHIRTS.find((i) => i.id === id);
-  if (type === 'rosary') return ROSARIES.find((i) => i.id === id);
-  if (type === 'combo') return COMBOS.find((i) => i.id === id);
+  if (type === 'shirt') return (catalog.shirts || []).find((i) => i.id === id);
+  if (type === 'rosary') return (catalog.rosaries || []).find((i) => i.id === id);
+  if (type === 'combo') return (catalog.combos || []).find((i) => i.id === id);
   return null;
 }
 
@@ -907,9 +677,9 @@ function addToCart(type, id, forcedVariant) {
       type,
       name: item.name,
       variant: variantDisplay,
-      price: item.price,
-      savings: item.savings || 0,
-      image: item.image || item.images[0],
+      price: Number(item.price || 0),
+      savings: Number(item.savings || 0),
+      image: item.image || (item.images && item.images[0]) || '',
       qty: 1
     });
   }
@@ -979,20 +749,20 @@ function renderCart() {
     .map(
       (entry) => `
       <div class="cart-item">
-        <img src="${entry.image}" alt="${entry.name}" />
+        <img src="${escapeHtml(entry.image)}" alt="${escapeHtml(entry.name)}" />
         <div class="cart-item-info">
           <div class="cart-item-top">
-            <span class="cart-item-title">${entry.name}</span>
-            <button type="button" class="cart-remove-btn" data-cart-remove="${entry.key}" aria-label="Eliminar ${entry.name}">
+            <span class="cart-item-title">${escapeHtml(entry.name)}</span>
+            <button type="button" class="cart-remove-btn" data-cart-remove="${escapeHtml(entry.key)}" aria-label="Eliminar ${escapeHtml(entry.name)}">
               Quitar
             </button>
           </div>
-          <span class="cart-item-variant">${entry.variant}</span>
+          <span class="cart-item-variant">${escapeHtml(entry.variant)}</span>
           <div class="cart-item-bottom">
             <div class="qty-control">
-              <button type="button" data-cart-dec="${entry.key}" aria-label="Disminuir cantidad">−</button>
+              <button type="button" data-cart-dec="${escapeHtml(entry.key)}" aria-label="Disminuir cantidad">−</button>
               <span>${entry.qty}</span>
-              <button type="button" data-cart-inc="${entry.key}" aria-label="Aumentar cantidad">+</button>
+              <button type="button" data-cart-inc="${escapeHtml(entry.key)}" aria-label="Aumentar cantidad">+</button>
             </div>
             <span class="cart-item-price">${formatCOP(entry.price * entry.qty)} COP</span>
           </div>
@@ -1030,6 +800,7 @@ function renderCart() {
 }
 
 function buildOrderText() {
+  const brand = catalog.site?.brandName || "Herrera's Designs";
   const name = (document.getElementById('customerName')?.value || '').trim();
   const city = (document.getElementById('customerCity')?.value || '').trim();
   const payment = document.getElementById('customerPayment')?.value || 'Nequi';
@@ -1037,10 +808,7 @@ function buildOrderText() {
   const subtotal = state.cart.reduce((sum, item) => sum + item.price * item.qty, 0);
   const totalSavings = state.cart.reduce((sum, item) => sum + (item.savings || 0) * item.qty, 0);
 
-  const lines = [
-    `Hola Herrera's Designs, quiero confirmar el siguiente pedido:`,
-    ''
-  ];
+  const lines = [`Hola ${brand}, quiero confirmar el siguiente pedido:`, ''];
 
   state.cart.forEach((entry, i) => {
     lines.push(
@@ -1079,6 +847,7 @@ function setCartOpen(isOpen) {
    Quick-View Product Modal
    ========================================================================== */
 function openQuickView(type, id) {
+  if (document.body.classList.contains('edit-mode')) return;
   const item = findCatalogItem(type, id);
   const overlay = document.getElementById('productModalOverlay');
   const content = document.getElementById('productModalContent');
@@ -1098,9 +867,9 @@ function openQuickView(type, id) {
     const stage = content.querySelector('#modalStage');
     if (!stage) return;
     if (m.kind === 'video') {
-      stage.innerHTML = `<video src="${m.src}" poster="${m.poster}" controls autoplay muted loop playsinline></video>`;
+      stage.innerHTML = `<video src="${escapeHtml(m.src)}" poster="${escapeHtml(m.poster)}" controls autoplay muted loop playsinline></video>`;
     } else {
-      stage.innerHTML = `<img src="${m.src}" alt="${item.name}" />`;
+      stage.innerHTML = `<img src="${escapeHtml(m.src)}" alt="${escapeHtml(item.name)}" />`;
     }
     content.querySelectorAll('.modal-thumb-row .product-thumb-btn').forEach((btn, i) => {
       btn.classList.toggle('active', i === idx);
@@ -1120,16 +889,16 @@ function openQuickView(type, id) {
         ${mediaList
           .map((m, idx) =>
             m.kind === 'video'
-              ? `<button type="button" class="product-thumb-btn product-thumb-btn--video" data-modal-media="${idx}" title="${m.label}">▶</button>`
-              : `<button type="button" class="product-thumb-btn ${idx === 0 ? 'active' : ''}" data-modal-media="${idx}"><img src="${m.src}" alt="" /></button>`
+              ? `<button type="button" class="product-thumb-btn product-thumb-btn--video" data-modal-media="${idx}" title="${escapeHtml(m.label)}">▶</button>`
+              : `<button type="button" class="product-thumb-btn ${idx === 0 ? 'active' : ''}" data-modal-media="${idx}"><img src="${escapeHtml(m.src)}" alt="" /></button>`
           )
           .join('')}
       </div>
     </div>
 
     <div class="modal-details">
-      <span class="eyebrow" style="margin-bottom:6px;">${item.badge || item.eyebrow || "Herrera's Designs"}</span>
-      <h2 class="product-title" id="modalProductTitle">${item.name}</h2>
+      <span class="eyebrow" style="margin-bottom:6px;">${escapeHtml(item.badge || item.eyebrow || catalog.site?.brandName)}</span>
+      <h2 class="product-title" id="modalProductTitle">${escapeHtml(item.name)}</h2>
       <div class="product-price">
         ${
           item.oldPrice
@@ -1139,22 +908,22 @@ function openQuickView(type, id) {
         ${formatCOP(item.price)} <small>COP</small>
       </div>
       <p style="font-size:0.9rem; color:var(--ink-500); line-height:1.65;">
-        ${item.description || 'Set armado de estudio con descuento directo en pesos colombianos.'}
+        ${escapeHtml(item.description || 'Set armado de estudio con descuento directo en pesos colombianos.')}
       </p>
 
       <ul class="modal-highlights">
-        ${(item.highlights || item.includes || []).map((h) => `<li>${h}</li>`).join('')}
+        ${(item.highlights || item.includes || []).map((h) => `<li>${escapeHtml(h)}</li>`).join('')}
       </ul>
 
       ${
         item.variants
           ? `<div class="variant-group">
-               <span class="variant-label">${item.variantLabel}</span>
+               <span class="variant-label">${escapeHtml(item.variantLabel || 'Opción')}</span>
                <div class="variant-options" id="modalVariantOptions">
                  ${item.variants
                    .map(
                      (v) => `
-                   <button type="button" class="variant-btn ${currentVariant === v ? 'active' : ''}" data-modal-variant="${v}">${v}</button>`
+                   <button type="button" class="variant-btn ${currentVariant === v ? 'active' : ''}" data-modal-variant="${escapeHtml(v)}">${escapeHtml(v)}</button>`
                    )
                    .join('')}
                </div>
@@ -1199,9 +968,10 @@ function openQuickView(type, id) {
   });
 
   content.querySelector('#modalWaBtn')?.addEventListener('click', () => {
+    const brand = catalog.site?.brandName || "Herrera's Designs";
     const detail = currentVariant ? ` (${type === 'rosary' ? 'Tono' : 'Talla'} ${currentVariant})` : '';
     openWhatsApp(
-      `Hola Herrera's Designs, estoy viendo "${item.name}"${detail} de ${formatCOP(item.price)} COP y quisiera consultar disponibilidad.`
+      `Hola ${brand}, estoy viendo "${item.name}"${detail} de ${formatCOP(item.price)} COP y quisiera consultar disponibilidad.`
     );
   });
 }
@@ -1246,9 +1016,9 @@ function renderLightboxSlide() {
   if (!item) return;
 
   if (item.kind === 'video') {
-    stage.innerHTML = `<video src="${item.src}" controls autoplay loop playsinline></video>`;
+    stage.innerHTML = `<video src="${escapeHtml(item.src)}" controls autoplay loop playsinline></video>`;
   } else {
-    stage.innerHTML = `<img src="${item.src}" alt="${item.caption || ''}" />`;
+    stage.innerHTML = `<img src="${escapeHtml(item.src)}" alt="${escapeHtml(item.caption || '')}" />`;
   }
 
   const counter =
@@ -1285,7 +1055,6 @@ function setSizeGuideOpen(isOpen) {
    Event Wiring & Initialization
    ========================================================================== */
 function bindGlobalEvents() {
-  // Sticky header shadow & floating WhatsApp button visibility
   const header = document.getElementById('siteHeader');
   const floatingWa = document.getElementById('floatingWaBtn');
   const onScroll = () => {
@@ -1296,7 +1065,6 @@ function bindGlobalEvents() {
   window.addEventListener('scroll', onScroll, { passive: true });
   onScroll();
 
-  // Mobile Menu
   const mobileBtn = document.getElementById('mobileMenuBtn');
   const mobileDrawer = document.getElementById('mobileDrawer');
   mobileBtn?.addEventListener('click', () => {
@@ -1310,8 +1078,8 @@ function bindGlobalEvents() {
     });
   });
 
-  // Hero visual click handlers
-  document.getElementById('heroMainShowcase')?.addEventListener('click', () => {
+  document.getElementById('heroMainShowcase')?.addEventListener('click', (e) => {
+    if (document.body.classList.contains('edit-mode') && e.target.closest('[data-site-field]')) return;
     openLightbox(
       [
         {
@@ -1344,10 +1112,11 @@ function bindGlobalEvents() {
   });
 
   document.getElementById('heroRosaryTile')?.addEventListener('click', () => {
-    openQuickView('rosary', 'rosario-perlas-corazones');
+    if (!document.body.classList.contains('edit-mode')) {
+      openQuickView('rosary', 'rosario-perlas-corazones');
+    }
   });
 
-  // Cart drawer controls
   document.getElementById('openCartBtn')?.addEventListener('click', () => setCartOpen(true));
   document.getElementById('closeCartBtn')?.addEventListener('click', () => setCartOpen(false));
   document.getElementById('cartBackdrop')?.addEventListener('click', () => setCartOpen(false));
@@ -1368,7 +1137,6 @@ function bindGlobalEvents() {
     }
   });
 
-  // Rosary filter tabs
   document.getElementById('rosaryFilterBar')?.addEventListener('click', (e) => {
     const btn = e.target.closest('[data-filter]');
     if (!btn) return;
@@ -1379,15 +1147,14 @@ function bindGlobalEvents() {
       pill.setAttribute('aria-selected', String(active));
     });
     renderRosaries();
+    window.dispatchEvent(new CustomEvent('herreras:rendered'));
   });
 
-  // Lookbook expand toggle
   document.getElementById('toggleLookbookBtn')?.addEventListener('click', () => {
     state.lookbookExpanded = !state.lookbookExpanded;
     renderLookbook();
   });
 
-  // Size guide modal
   document.getElementById('openSizeGuideBtn')?.addEventListener('click', () => setSizeGuideOpen(true));
   document.getElementById('closeSizeGuideBtn')?.addEventListener('click', () => setSizeGuideOpen(false));
   document.getElementById('sizeGuideDoneBtn')?.addEventListener('click', () => setSizeGuideOpen(false));
@@ -1395,12 +1162,10 @@ function bindGlobalEvents() {
     if (e.target.id === 'sizeGuideOverlay') setSizeGuideOpen(false);
   });
 
-  // Product quickview backdrop click
   document.getElementById('productModalOverlay')?.addEventListener('click', (e) => {
     if (e.target.id === 'productModalOverlay') closeQuickView();
   });
 
-  // Lightbox navigation
   document.getElementById('closeLightboxBtn')?.addEventListener('click', closeLightbox);
   document.getElementById('lightboxOverlay')?.addEventListener('click', (e) => {
     if (e.target.id === 'lightboxOverlay') closeLightbox();
@@ -1415,7 +1180,6 @@ function bindGlobalEvents() {
     renderLightboxSlide();
   });
 
-  // Keyboard shortcuts for modals & lightbox
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape') {
       closeLightbox();
@@ -1436,8 +1200,12 @@ function bindGlobalEvents() {
     }
   });
 
-  // FAQ Accordion
   document.getElementById('faqList')?.addEventListener('click', (e) => {
+    if (document.body.classList.contains('edit-mode') && e.target.closest('[data-edit-kind]')) {
+      const item = e.target.closest('.faq-item');
+      if (item && !item.classList.contains('open')) item.classList.add('open');
+      return;
+    }
     const btn = e.target.closest('.faq-btn');
     if (!btn) return;
     const item = btn.closest('.faq-item');
@@ -1445,9 +1213,7 @@ function bindGlobalEvents() {
     btn.setAttribute('aria-expanded', String(isOpen));
   });
 
-  // Delegated clicks across catalog, atelier, lookbook, and cart
   document.addEventListener('click', (e) => {
-    // 1. Swap product card thumbnail
     const swapBtn = e.target.closest('[data-swap-img]');
     if (swapBtn) {
       const card = swapBtn.closest('.product-card');
@@ -1461,7 +1227,6 @@ function bindGlobalEvents() {
       return;
     }
 
-    // 2. Select size or tone variant on card
     const variantBtn = e.target.closest('[data-select-variant]');
     if (variantBtn) {
       const [productId, val] = variantBtn.dataset.selectVariant.split(':');
@@ -1470,7 +1235,6 @@ function bindGlobalEvents() {
       return;
     }
 
-    // 3. Add to cart
     const addBtn = e.target.closest('[data-add-item]');
     if (addBtn) {
       const [type, id] = addBtn.dataset.addItem.split(':');
@@ -1478,29 +1242,27 @@ function bindGlobalEvents() {
       return;
     }
 
-    // 4. Direct WhatsApp inquiry on card
     const waBtn = e.target.closest('[data-wa-item]');
     if (waBtn) {
       const [type, id] = waBtn.dataset.waItem.split(':');
       const item = findCatalogItem(type, id);
       if (!item) return;
+      const brand = catalog.site?.brandName || "Herrera's Designs";
       const v = state.selectedVariants[id];
       const suffix = v ? ` (${type === 'rosary' ? 'Tono' : 'Talla'} ${v})` : '';
       openWhatsApp(
-        `Hola Herrera's Designs, me interesa "${item.name}"${suffix} — ${formatCOP(item.price)} COP. ¿Tienen disponibilidad?`
+        `Hola ${brand}, me interesa "${item.name}"${suffix} — ${formatCOP(item.price)} COP. ¿Tienen disponibilidad?`
       );
       return;
     }
 
-    // 5. Open Quick-View modal
     const qvTarget = e.target.closest('[data-open-quickview]');
-    if (qvTarget) {
+    if (qvTarget && !e.target.closest('[data-edit-kind]')) {
       const [type, id] = qvTarget.dataset.openQuickview.split(':');
       openQuickView(type, id);
       return;
     }
 
-    // 6. Toggle Atelier video play/pause
     const toggleVidBtn = e.target.closest('[data-toggle-video]');
     if (toggleVidBtn) {
       const vid = document.getElementById(toggleVidBtn.dataset.toggleVideo);
@@ -1516,7 +1278,6 @@ function bindGlobalEvents() {
       return;
     }
 
-    // 7. Open Video Lightbox
     const openVidBtn = e.target.closest('[data-open-video]');
     if (openVidBtn) {
       const src = openVidBtn.dataset.openVideo;
@@ -1525,7 +1286,6 @@ function bindGlobalEvents() {
       return;
     }
 
-    // 8. Macro strip lightbox image
     const macroBtn = e.target.closest('[data-lightbox-img]');
     if (macroBtn) {
       openLightbox(
@@ -1541,7 +1301,6 @@ function bindGlobalEvents() {
       return;
     }
 
-    // 9. Lookbook gallery item
     const lbBtn = e.target.closest('[data-lookbook-index]');
     if (lbBtn) {
       const idx = Number(lbBtn.dataset.lookbookIndex);
@@ -1552,7 +1311,6 @@ function bindGlobalEvents() {
       return;
     }
 
-    // 10. Cart item controls
     const incBtn = e.target.closest('[data-cart-inc]');
     if (incBtn) {
       updateCartQty(incBtn.dataset.cartInc, 1);
@@ -1591,12 +1349,52 @@ function initScrollReveal() {
   els.forEach((el) => io.observe(el));
 }
 
-document.addEventListener('DOMContentLoaded', () => {
-  renderShirts();
-  renderRosaries();
-  renderCombos();
-  renderLookbook();
-  renderCart();
+async function loadCatalogData() {
+  const editMode = isEditModeActive();
+
+  // In edit mode, restore unsaved local draft if one exists
+  if (editMode) {
+    try {
+      const draft = localStorage.getItem(DRAFT_KEY);
+      if (draft) {
+        catalog = JSON.parse(draft);
+        return { fromDraft: true };
+      }
+    } catch {
+      // ignore corrupted draft
+    }
+  }
+
+  try {
+    const cacheBust = editMode ? `?t=${Date.now()}` : '';
+    const res = await fetch(`catalog.json${cacheBust}`, { cache: 'no-cache' });
+    if (res.ok) {
+      catalog = await res.json();
+    }
+  } catch (err) {
+    console.warn('No se pudo cargar catalog.json:', err);
+  }
+  return { fromDraft: false };
+}
+
+window.HerrerasApp = {
+  getCatalog: () => catalog,
+  setCatalog: (next) => {
+    catalog = next;
+    renderAll();
+  },
+  renderAll,
+  applySiteFields,
+  showToast,
+  formatCOP,
+  escapeHtml,
+  DRAFT_KEY
+};
+
+document.addEventListener('DOMContentLoaded', async () => {
+  const meta = await loadCatalogData();
+  renderAll();
   bindGlobalEvents();
   initScrollReveal();
+  window.dispatchEvent(new CustomEvent('herreras:ready', { detail: meta }));
 });
