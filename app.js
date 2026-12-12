@@ -5,6 +5,12 @@
 
 const STORAGE_KEY = 'herreras_designs_cart_v2';
 const DRAFT_KEY = 'herreras_editor_draft_v1';
+const MEDIA_VERSION = '2';
+
+const mediaUrl = (src) => {
+  if (!src || src.startsWith('data:') || src.startsWith('http') || src.includes('?')) return src;
+  return `${src}?v=${MEDIA_VERSION}`;
+};
 
 const formatCOP = (amount) =>
   '$' + Number(amount || 0).toLocaleString('es-CO');
@@ -271,7 +277,7 @@ function renderShirts() {
         <article class="product-card" data-product-id="${escapeHtml(item.id)}" data-card-kind="shirts">
           <div class="product-media">
             <img
-              src="${escapeHtml(imgs[0])}"
+              src="${escapeHtml(mediaUrl(imgs[0]))}"
               alt="${escapeHtml(item.name)} — ${escapeHtml(item.subtitle)}"
               class="product-media-img"
               data-open-quickview="shirt:${escapeHtml(item.id)}"
@@ -305,10 +311,10 @@ function renderShirts() {
               <button
                 type="button"
                 class="product-thumb-btn ${idx === 0 ? 'active' : ''}"
-                data-swap-img="${escapeHtml(src)}"
+                data-swap-img="${escapeHtml(mediaUrl(src))}"
                 aria-label="Vista ${idx + 1} de ${escapeHtml(item.name)}"
               >
-                <img src="${escapeHtml(src)}" alt="" />
+                <img src="${escapeHtml(mediaUrl(src))}" alt="" />
               </button>`
               )
               .join('')}
@@ -398,7 +404,7 @@ function renderRosaries() {
         <article class="product-card" data-product-id="${escapeHtml(item.id)}" data-card-kind="rosaries">
           <div class="product-media">
             <img
-              src="${escapeHtml(imgs[0])}"
+              src="${escapeHtml(mediaUrl(imgs[0]))}"
               alt="${escapeHtml(item.name)} — ${escapeHtml(item.subtitle)}"
               class="product-media-img"
               data-open-quickview="rosary:${escapeHtml(item.id)}"
@@ -418,10 +424,10 @@ function renderRosaries() {
                     <button
                       type="button"
                       class="product-thumb-btn ${idx === 0 ? 'active' : ''}"
-                      data-swap-img="${escapeHtml(src)}"
+                      data-swap-img="${escapeHtml(mediaUrl(src))}"
                       aria-label="Vista ${idx + 1} de ${escapeHtml(item.name)}"
                     >
-                      <img src="${escapeHtml(src)}" alt="" />
+                      <img src="${escapeHtml(mediaUrl(src))}" alt="" />
                     </button>`
                     )
                     .join('')}
@@ -499,7 +505,7 @@ function renderCombos() {
       return `
         <article class="combo-card" data-product-id="${escapeHtml(combo.id)}" data-card-kind="combos">
           <div class="combo-media" data-open-quickview="combo:${escapeHtml(combo.id)}">
-            <img src="${escapeHtml(combo.image)}" alt="${escapeHtml(combo.name)}" />
+            <img src="${escapeHtml(mediaUrl(combo.image))}" alt="${escapeHtml(combo.name)}" />
             <span class="combo-savings-badge" data-combo-savings-badge="${escapeHtml(combo.id)}">Ahorra ${formatCOP(savings)} COP</span>
           </div>
 
@@ -613,7 +619,7 @@ function renderLookbook() {
           data-lookbook-index="${index}"
           aria-label="Ampliar: ${escapeHtml(photo.caption)}"
         >
-          <img src="${escapeHtml(photo.src)}" alt="${escapeHtml(photo.caption)}" />
+          <img src="${escapeHtml(mediaUrl(photo.src))}" alt="${escapeHtml(photo.caption)}" />
           <span class="lookbook-caption">${escapeHtml(photo.caption)}</span>
         </button>
       `;
@@ -749,7 +755,7 @@ function renderCart() {
     .map(
       (entry) => `
       <div class="cart-item">
-        <img src="${escapeHtml(entry.image)}" alt="${escapeHtml(entry.name)}" />
+        <img src="${escapeHtml(mediaUrl(entry.image))}" alt="${escapeHtml(entry.name)}" />
         <div class="cart-item-info">
           <div class="cart-item-top">
             <span class="cart-item-title">${escapeHtml(entry.name)}</span>
@@ -869,7 +875,7 @@ function openQuickView(type, id) {
     if (m.kind === 'video') {
       stage.innerHTML = `<video src="${escapeHtml(m.src)}" poster="${escapeHtml(m.poster)}" controls autoplay muted loop playsinline></video>`;
     } else {
-      stage.innerHTML = `<img src="${escapeHtml(m.src)}" alt="${escapeHtml(item.name)}" />`;
+      stage.innerHTML = `<img src="${escapeHtml(mediaUrl(m.src))}" alt="${escapeHtml(item.name)}" />`;
     }
     content.querySelectorAll('.modal-thumb-row .product-thumb-btn').forEach((btn, i) => {
       btn.classList.toggle('active', i === idx);
@@ -890,7 +896,7 @@ function openQuickView(type, id) {
           .map((m, idx) =>
             m.kind === 'video'
               ? `<button type="button" class="product-thumb-btn product-thumb-btn--video" data-modal-media="${idx}" title="${escapeHtml(m.label)}">▶</button>`
-              : `<button type="button" class="product-thumb-btn ${idx === 0 ? 'active' : ''}" data-modal-media="${idx}"><img src="${escapeHtml(m.src)}" alt="" /></button>`
+              : `<button type="button" class="product-thumb-btn ${idx === 0 ? 'active' : ''}" data-modal-media="${idx}"><img src="${escapeHtml(mediaUrl(m.src))}" alt="" /></button>`
           )
           .join('')}
       </div>
@@ -1018,7 +1024,7 @@ function renderLightboxSlide() {
   if (item.kind === 'video') {
     stage.innerHTML = `<video src="${escapeHtml(item.src)}" controls autoplay loop playsinline></video>`;
   } else {
-    stage.innerHTML = `<img src="${escapeHtml(item.src)}" alt="${escapeHtml(item.caption || '')}" />`;
+    stage.innerHTML = `<img src="${escapeHtml(mediaUrl(item.src))}" alt="${escapeHtml(item.caption || '')}" />`;
   }
 
   const counter =
