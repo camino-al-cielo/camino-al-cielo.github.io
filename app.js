@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Herrera's Designs — Interactive Boutique Storefront Logic
+   Camino al Cielo — Interactive Boutique Storefront Logic
    Loads dynamic catalog from catalog.json and supports Live Visual Editor
    ========================================================================== */
 
@@ -142,7 +142,7 @@ const LOOKBOOK_PHOTOS = [
    ========================================================================== */
 let catalog = {
   site: {
-    brandName: "Herrera's Designs",
+    brandName: "Camino al Cielo",
     brandSub: 'Boutique Devocional · Colombia',
     whatsapp: '573166275130',
     whatsappDisplay: '+57 316 627 5130'
@@ -238,7 +238,7 @@ function applySiteFields() {
   if (site.brandName) {
     document.title = `${site.brandName} — ${site.brandSub || 'Boutique Devocional'}`;
     const mono = document.getElementById('brandMonogram');
-    if (mono) mono.textContent = site.brandName.trim().charAt(0).toUpperCase() || 'H';
+    if (mono) mono.textContent = site.brandName.trim().charAt(0).toUpperCase() || 'C';
   }
 
   const waDigits = getWhatsAppNumber();
@@ -249,7 +249,7 @@ function applySiteFields() {
   });
 
   document.querySelectorAll('[data-wa-link]').forEach((link) => {
-    const brand = site.brandName || "Herrera's Designs";
+    const brand = site.brandName || "Camino al Cielo";
     const msg = `Hola ${brand}, estoy viendo su catálogo y quisiera información.`;
     link.href = `https://wa.me/${waDigits}?text=${encodeURIComponent(msg)}`;
   });
@@ -806,7 +806,7 @@ function renderCart() {
 }
 
 function buildOrderText() {
-  const brand = catalog.site?.brandName || "Herrera's Designs";
+  const brand = catalog.site?.brandName || "Camino al Cielo";
   const name = (document.getElementById('customerName')?.value || '').trim();
   const city = (document.getElementById('customerCity')?.value || '').trim();
   const payment = document.getElementById('customerPayment')?.value || 'Nequi';
@@ -974,7 +974,7 @@ function openQuickView(type, id) {
   });
 
   content.querySelector('#modalWaBtn')?.addEventListener('click', () => {
-    const brand = catalog.site?.brandName || "Herrera's Designs";
+    const brand = catalog.site?.brandName || "Camino al Cielo";
     const detail = currentVariant ? ` (${type === 'rosary' ? 'Tono' : 'Talla'} ${currentVariant})` : '';
     openWhatsApp(
       `Hola ${brand}, estoy viendo "${item.name}"${detail} de ${formatCOP(item.price)} COP y quisiera consultar disponibilidad.`
@@ -1253,7 +1253,7 @@ function bindGlobalEvents() {
       const [type, id] = waBtn.dataset.waItem.split(':');
       const item = findCatalogItem(type, id);
       if (!item) return;
-      const brand = catalog.site?.brandName || "Herrera's Designs";
+      const brand = catalog.site?.brandName || "Camino al Cielo";
       const v = state.selectedVariants[id];
       const suffix = v ? ` (${type === 'rosary' ? 'Tono' : 'Talla'} ${v})` : '';
       openWhatsApp(
@@ -1287,7 +1287,7 @@ function bindGlobalEvents() {
     const openVidBtn = e.target.closest('[data-open-video]');
     if (openVidBtn) {
       const src = openVidBtn.dataset.openVideo;
-      const title = openVidBtn.dataset.videoTitle || "Detalle artesanal Herrera's Designs";
+      const title = openVidBtn.dataset.videoTitle || "Detalle artesanal Camino al Cielo";
       openLightbox([{ kind: 'video', src, caption: title }], 0);
       return;
     }
